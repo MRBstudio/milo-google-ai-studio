@@ -1,0 +1,500 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1d281d;
+  --olive: #344331;
+  --paper: #f0eadc;
+  --cream: #f8f3e9;
+  --rust: #b75136;
+  --gold: #b7975b;
+  --line: rgba(29, 40, 29, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'DM Sans', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* Subtle Film Grain Noise Overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.23;
+  z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* Typographic Archetypes */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-mono-code {
+  font-family: 'DM Mono', monospace;
+}
+
+.font-body {
+  font-family: 'DM Sans', 'Vazirmatn', sans-serif;
+}
+
+.wordmark {
+  font: 600 clamp(25px, 3vw, 36px)/1 'Playfair Display', serif;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: -0.08em;
+}
+
+.wordmark span {
+  color: var(--rust);
+}
+
+.edition,
+.eyebrow,
+.section-meta,
+.count,
+dt,
+.form-note {
+  font: 500 11px/1.3 'DM Mono', monospace;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.edition span {
+  margin: 0 6px;
+  color: var(--rust);
+}
+
+/* Button Archetypes */
+.milo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 22px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  font: 500 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.milo-button span {
+  font-size: 18px;
+  line-height: 0.5;
+}
+
+.milo-button-dark {
+  background: var(--ink);
+  color: var(--cream);
+}
+.milo-button-dark:hover {
+  background: var(--olive);
+}
+
+.milo-button-light {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream);
+}
+.milo-button-light:hover {
+  background: #ffffff;
+}
+
+.milo-button-rust {
+  background: var(--rust);
+  color: #fff3de;
+}
+.milo-button-rust:hover {
+  background: #9f4129;
+}
+
+/* Hero Art - Pure CSS Mediterranean/Tehran Garden */
+.hero-art-box {
+  background: var(--olive);
+  position: relative;
+  overflow: hidden;
+  min-height: 460px;
+}
+
+.hero-art-box .sun {
+  position: absolute;
+  width: 54%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e9a645;
+  left: 26%;
+  top: 12%;
+}
+
+.hero-art-box .arch {
+  position: absolute;
+  width: 57%;
+  height: 78%;
+  border: 24px solid #d6c58a;
+  border-bottom: 0;
+  border-radius: 250px 250px 0 0;
+  left: 21%;
+  bottom: -2%;
+}
+
+.hero-art-box .leaf {
+  position: absolute;
+  width: 100px;
+  height: 210px;
+  background: #82945c;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-25deg);
+}
+
+.hero-art-box .leaf-a {
+  left: -12px;
+  bottom: 7%;
+  background: #a9b170;
+}
+
+.hero-art-box .leaf-b {
+  right: -20px;
+  top: 0;
+  transform: rotate(140deg);
+  background: #748251;
+}
+
+.hero-art-box .leaf-c {
+  right: 16%;
+  bottom: -9%;
+  transform: rotate(33deg);
+  background: #b0b778;
+}
+
+.hero-art-box .table-base {
+  position: absolute;
+  background: #bf6540;
+  height: 19%;
+  width: 100%;
+  bottom: 0;
+}
+
+.hero-art-box .plate-disc {
+  position: absolute;
+  width: 160px;
+  height: 38px;
+  border: 4px solid var(--cream);
+  border-radius: 50%;
+  bottom: 13%;
+  left: 43%;
+  transform: rotate(-7deg);
+}
+
+.hero-art-box .plate-disc span {
+  display: block;
+  width: 116px;
+  height: 23px;
+  border-radius: 50%;
+  background: #e5ae69;
+  margin: 4px auto;
+}
+
+.hero-art-box .tomato {
+  position: absolute;
+  width: 42px;
+  height: 35px;
+  border-radius: 50%;
+  background: #c84b38;
+}
+
+.hero-art-box .tomato-a {
+  bottom: 18%;
+  left: 24%;
+}
+
+.hero-art-box .tomato-b {
+  bottom: 13%;
+  right: 21%;
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  color: var(--cream);
+  font: italic 19px/1.1 'Playfair Display', serif;
+}
+
+/* Marquee Infinite Ribbon */
+.marquee-ribbon {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--rust);
+  color: #fff3de;
+  padding: 13px 0;
+  gap: 24px;
+  align-items: center;
+  font: 500 12px 'DM Mono', monospace;
+  letter-spacing: 0.12em;
+}
+
+.marquee-ribbon i {
+  font-style: normal;
+  color: #f0c265;
+  margin: 0 4px;
+}
+
+@keyframes marquee-slide {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee-slide 28s linear infinite;
+}
+
+/* Pure CSS Food Illustrations for Menu Cards (Artisanal Painting Aesthetics) */
+.food-art {
+  height: 180px;
+  margin: 10px 0 20px;
+  position: relative;
+}
+
+/* 01 — La Milo (Hero) */
+.art-la-milo::before {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 66px;
+  background: #e4ae6a;
+  border-radius: 13px;
+  left: 50%;
+  top: 60px;
+  transform: translateX(-50%) rotate(-8deg);
+  box-shadow: 0 14px 0 #8d4230;
+}
+.art-la-milo::after {
+  content: "●  ●  ●";
+  position: absolute;
+  left: 50%;
+  top: 72px;
+  transform: translateX(-50%) rotate(-8deg);
+  color: #728c46;
+  letter-spacing: 16px;
+  font-size: 15px;
+}
+
+/* 02 — La Toscana */
+.art-la-toscana::before {
+  content: "";
+  position: absolute;
+  width: 165px;
+  height: 64px;
+  background: #d8a05c;
+  border-radius: 14px;
+  left: 50%;
+  top: 55px;
+  transform: translateX(-50%) rotate(6deg);
+  box-shadow: 0 14px 0 #4f5a3b;
+}
+.art-la-toscana::after {
+  content: "✦  ❧  ✦";
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  transform: translateX(-50%) rotate(6deg);
+  color: #f7eedb;
+  letter-spacing: 14px;
+  font-size: 13px;
+}
+
+/* 03 — Il Porchetta */
+.art-il-porchetta::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 72px;
+  background: #c5764b;
+  border-radius: 20px;
+  left: 50%;
+  top: 50px;
+  transform: translateX(-50%) rotate(-4deg);
+  box-shadow: 0 15px 0 #3a4834;
+}
+.art-il-porchetta::after {
+  content: "✤  ✤  ✤";
+  position: absolute;
+  left: 50%;
+  top: 64px;
+  transform: translateX(-50%) rotate(-4deg);
+  color: #9ab46f;
+  letter-spacing: 15px;
+  font-size: 14px;
+}
+
+/* 04 — Il Nero */
+.art-il-nero::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 66px;
+  background: #3e483e;
+  border-radius: 16px;
+  left: 50%;
+  top: 55px;
+  transform: translateX(-50%) rotate(5deg);
+  box-shadow: 0 14px 0 #1b231b;
+}
+.art-il-nero::after {
+  content: "●  ✦  ●";
+  position: absolute;
+  left: 50%;
+  top: 68px;
+  transform: translateX(-50%) rotate(5deg);
+  color: #b75136;
+  letter-spacing: 18px;
+  font-size: 13px;
+}
+
+/* 05 — La Verde */
+.art-la-verde::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 68px;
+  background: #8fa068;
+  border-radius: 18px;
+  left: 50%;
+  top: 55px;
+  transform: translateX(-50%) rotate(-6deg);
+  box-shadow: 0 14px 0 #3d5032;
+}
+.art-la-verde::after {
+  content: "✳  ✿  ✳";
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  transform: translateX(-50%) rotate(-6deg);
+  color: #f7eedb;
+  letter-spacing: 14px;
+  font-size: 15px;
+}
+
+/* 06 — L’Inferno Milo */
+.art-linferno::before {
+  content: "";
+  position: absolute;
+  width: 165px;
+  height: 68px;
+  background: #c34b32;
+  border-radius: 14px;
+  left: 50%;
+  top: 55px;
+  transform: translateX(-50%) rotate(7deg);
+  box-shadow: 0 15px 0 #5c1e13;
+}
+.art-linferno::after {
+  content: "▲  ⚡  ▲";
+  position: absolute;
+  left: 50%;
+  top: 68px;
+  transform: translateX(-50%) rotate(7deg);
+  color: #ffd88a;
+  letter-spacing: 16px;
+  font-size: 13px;
+}
+
+/* 01 Juice — Limone Verde */
+.art-limone::before {
+  content: "";
+  position: absolute;
+  width: 68px;
+  height: 135px;
+  border: 4px solid var(--ink);
+  border-radius: 8px 8px 18px 18px;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+}
+.art-limone::after {
+  content: "";
+  position: absolute;
+  width: 58px;
+  height: 82px;
+  border-radius: 5px 5px 13px 13px;
+  background: #90a862;
+  left: 50%;
+  top: 68px;
+  transform: translateX(-50%);
+}
+
+/* 02 Juice — Arancia Rossa */
+.art-arancia::before {
+  content: "";
+  position: absolute;
+  width: 68px;
+  height: 135px;
+  border: 4px solid var(--ink);
+  border-radius: 8px 8px 18px 18px;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+}
+.art-arancia::after {
+  content: "";
+  position: absolute;
+  width: 58px;
+  height: 82px;
+  border-radius: 5px 5px 13px 13px;
+  background: #c94f38;
+  left: 50%;
+  top: 68px;
+  transform: translateX(-50%);
+}
+
+/* Legacy Support Aliases */
+.focaccia-art::before, .focaccia-art::after {
+  content: "";
+}
+
+/* Clean Toast Notification */
+#toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 15px 20px;
+  font-size: 13px;
+  transform: translateY(120px);
+  transition: transform 0.35s ease-out;
+  z-index: 1000;
+  max-width: 320px;
+  border: 1px solid rgba(248, 243, 233, 0.2);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+#toast.show {
+  transform: translateY(0);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(29, 40, 29, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 40, 29, 0.45);
+}

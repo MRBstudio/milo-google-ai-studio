@@ -1,0 +1,6 @@
+{
+  "name": "MILO Nomadic Deli",
+  "description": "Italian-inspired nomadic deli in Tehran with capacity-controlled drops, boarding passes, offline POS, kitchen display, and archival passport.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
