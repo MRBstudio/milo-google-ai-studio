@@ -10,6 +10,7 @@ import {
   RefreshCw,
   FileText,
   Cpu,
+  Cloud,
 } from 'lucide-react';
 import { DropStatus } from '../types/index.js';
 
@@ -25,6 +26,7 @@ export const OperatorView: React.FC = () => {
     scanCollection,
     runDrill,
     refreshData,
+    setActiveSurface,
   } = useMilo();
 
   // QR Scanner input state
@@ -86,13 +88,23 @@ export const OperatorView: React.FC = () => {
           </div>
         </div>
 
-        <button
-          onClick={refreshData}
-          className="flex items-center gap-1.5 px-3 py-2 bg-[var(--paper)] hover:bg-[#ded4b9] text-xs font-semibold text-[var(--ink)] border border-[var(--line)] transition-colors cursor-pointer"
-        >
-          <RefreshCw className="w-3.5 h-3.5" />
-          <span>{isFa ? 'بروزرسانی داده‌ها' : 'Refresh Ledger'}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setActiveSurface('drive')}
+            className="flex items-center gap-1.5 px-3 py-2 bg-sky-900 hover:bg-[var(--ink)] text-xs font-semibold text-sky-50 transition-colors cursor-pointer"
+          >
+            <Cloud className="w-3.5 h-3.5" />
+            <span>{isFa ? 'استودیوی درایو' : 'Google Drive Studio'}</span>
+          </button>
+
+          <button
+            onClick={refreshData}
+            className="flex items-center gap-1.5 px-3 py-2 bg-[var(--paper)] hover:bg-[#ded4b9] text-xs font-semibold text-[var(--ink)] border border-[var(--line)] transition-colors cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>{isFa ? 'بروزرسانی داده‌ها' : 'Refresh Ledger'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Row 1: Strict Invariant Monitor & Live Financials */}

@@ -12,6 +12,8 @@ import {
   BookOpen,
   RefreshCw,
   ChefHat,
+  Cloud,
+  Upload,
 } from 'lucide-react';
 
 export const BoardingPassView: React.FC = () => {
@@ -23,6 +25,9 @@ export const BoardingPassView: React.FC = () => {
     loadBoardingPass,
     setActiveSurface,
     drop,
+    googleUser,
+    googleToken,
+    signInWithGoogle,
   } = useMilo();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -30,6 +35,7 @@ export const BoardingPassView: React.FC = () => {
   const [ticketStatus, setTicketStatus] = useState<string>('WAITING');
   const [isLoading, setIsLoading] = useState(false);
   const [searchError, setSearchError] = useState('');
+  const [driveSuccess, setDriveSuccess] = useState('');
 
   const isFa = language === 'fa';
 
@@ -316,6 +322,33 @@ export const BoardingPassView: React.FC = () => {
                 Italian Soul • Iranian Taste
               </span>
             </div>
+          </div>
+
+          {/* Google Drive Archival Banner */}
+          <div className="p-5 bg-[var(--cream)] border border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-code text-xs">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-sky-100 text-sky-800 rounded border border-sky-200">
+                <Cloud className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-display font-semibold text-[var(--ink)]">
+                  {isFa ? 'بایگانی ابری گوگل درایو' : 'Google Drive Archival'}
+                </h4>
+                <p className="text-[11px] text-[var(--ink)]/70">
+                  {isFa
+                    ? 'پشتیبان‌گیری بلیت و بارکد اختصاصی در پوشه MILO روی گوگل درایو شما.'
+                    : 'Sync and backup this boarding pass directly into your Google Drive.'}
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setActiveSurface('drive')}
+              className="px-4 py-2 text-xs font-mono-code uppercase bg-sky-900 text-sky-50 hover:bg-[var(--ink)] rounded transition-colors shrink-0 flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+            >
+              <Cloud className="w-3.5 h-3.5" />
+              <span>{isFa ? 'مدیریت درایو' : 'Open in Drive'}</span>
+            </button>
           </div>
 
           {/* Direct Link to Passport */}

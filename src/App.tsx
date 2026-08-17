@@ -7,6 +7,7 @@ import { PassportView } from './components/PassportView.js';
 import { PosView } from './components/PosView.js';
 import { KitchenView } from './components/KitchenView.js';
 import { OperatorView } from './components/OperatorView.js';
+import { DriveStationView } from './components/DriveStationView.js';
 import { ProvenanceModal } from './components/ProvenanceModal.js';
 import { PaymentModal } from './components/PaymentModal.js';
 import { ConciergeDrawer } from './components/ConciergeDrawer.js';
@@ -29,6 +30,8 @@ const MainLayout: React.FC = () => {
         return <KitchenView />;
       case 'operator':
         return <OperatorView />;
+      case 'drive':
+        return <DriveStationView />;
       default:
         return <GuestResidencyView />;
     }

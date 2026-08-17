@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
   AlertOctagon,
+  Cloud,
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -20,6 +21,7 @@ export const Navbar: React.FC = () => {
     setActiveSurface,
     drop,
     setIsConciergeOpen,
+    googleUser,
   } = useMilo();
 
   const isFa = language === 'fa';
@@ -31,6 +33,7 @@ export const Navbar: React.FC = () => {
     { id: 'pos', label: t.nav_pos, icon: <Tablet className="w-3.5 h-3.5" /> },
     { id: 'kitchen', label: t.nav_kitchen, icon: <ChefHat className="w-3.5 h-3.5" /> },
     { id: 'operator', label: t.nav_operator, icon: <ShieldCheck className="w-3.5 h-3.5" /> },
+    { id: 'drive', label: t.nav_drive, icon: <Cloud className="w-3.5 h-3.5 text-sky-600" /> },
   ];
 
   return (
@@ -87,6 +90,18 @@ export const Navbar: React.FC = () => {
                 <AlertOctagon className="w-3.5 h-3.5 animate-pulse" />
                 {t.emergency_stop}
               </span>
+            )}
+
+            {/* Google Drive Status Pill */}
+            {googleUser && (
+              <button
+                onClick={() => setActiveSurface('drive')}
+                className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono-code bg-sky-50 border border-sky-200 text-sky-900 rounded hover:bg-sky-100 transition-colors cursor-pointer"
+                title="Google Drive Connected"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span className="truncate max-w-[100px]">{googleUser.displayName?.split(' ')[0] || 'Drive'}</span>
+              </button>
             )}
 
             {/* AI Concierge Trigger */}

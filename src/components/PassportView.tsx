@@ -8,6 +8,7 @@ import {
   Stamp,
   RefreshCw,
   Feather,
+  Cloud,
 } from 'lucide-react';
 
 export const PassportView: React.FC = () => {
@@ -17,6 +18,7 @@ export const PassportView: React.FC = () => {
     activePassport,
     lookupPassportByPhone,
     activeReservation,
+    setActiveSurface,
   } = useMilo();
 
   const [phoneQuery, setPhoneQuery] = useState(
@@ -87,9 +89,10 @@ export const PassportView: React.FC = () => {
 
       {/* Passport Book Layout */}
       {activePassport ? (
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-[var(--cream)] p-6 sm:p-8 border-2 border-[var(--ink)] shadow-md">
-          {/* Left Page: Traveler Identity & Cover */}
-          <div className="md:col-span-5 bg-[var(--ink)] text-[var(--cream)] p-6 flex flex-col justify-between space-y-6">
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-[var(--cream)] p-6 sm:p-8 border-2 border-[var(--ink)] shadow-md">
+            {/* Left Page: Traveler Identity & Cover */}
+            <div className="md:col-span-5 bg-[var(--ink)] text-[var(--cream)] p-6 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               {/* Gold Embossed Emblem */}
               <div className="text-center space-y-2 pb-4 border-b border-[var(--cream)]/20">
@@ -253,6 +256,34 @@ export const PassportView: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Google Drive Archival Box for Passport */}
+        <div className="p-5 bg-[var(--cream)] border border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono-code text-xs">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 bg-sky-100 text-sky-800 rounded border border-sky-200">
+              <Cloud className="w-5 h-5" />
+            </div>
+            <div>
+              <h4 className="text-sm font-display font-semibold text-[var(--ink)]">
+                {isFa ? 'بایگانی گذرنامه در گوگل درایو' : 'Archive Tasting Journal to Google Drive'}
+              </h4>
+              <p className="text-[11px] text-[var(--ink)]/70">
+                {isFa
+                  ? 'پشتیبان‌گیری دائمی تمام مهرهای اقامتگاه‌های میلو در حساب ابری گوگل شما.'
+                  : 'Save all your tasting history and residency visa stamps into Google Drive.'}
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => setActiveSurface('drive')}
+            className="px-4 py-2 text-xs font-mono-code uppercase bg-sky-900 text-sky-50 hover:bg-[var(--ink)] rounded transition-colors shrink-0 flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+          >
+            <Cloud className="w-3.5 h-3.5" />
+            <span>{isFa ? 'بایگانی در درایو' : 'Export via Drive Studio'}</span>
+          </button>
+        </div>
+      </div>
       ) : (
         <div className="text-center py-16 bg-[var(--cream)] border border-[var(--line)] p-8 space-y-4 font-mono-code">
           <BookOpen className="w-12 h-12 text-[var(--rust)] mx-auto" />

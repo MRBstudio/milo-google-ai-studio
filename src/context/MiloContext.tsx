@@ -10,8 +10,10 @@ import {
   SystemStats,
 } from '../types/index.js';
 import { translations } from '../lib/translations.js';
+import { initAuth, googleSignIn, logoutGoogle } from '../services/googleAuthService.js';
+import { User } from 'firebase/auth';
 
-export type ActiveSurface = 'guest' | 'boarding_pass' | 'passport' | 'pos' | 'kitchen' | 'operator';
+export type ActiveSurface = 'guest' | 'boarding_pass' | 'passport' | 'pos' | 'kitchen' | 'operator' | 'drive';
 
 interface MiloContextType {
   language: Language;
@@ -40,6 +42,11 @@ interface MiloContextType {
   isDrillModalOpen: boolean;
   setIsDrillModalOpen: (open: boolean) => void;
   refreshData: () => Promise<void>;
+  googleUser: User | null;
+  googleToken: string | null;
+  isGoogleLoading: boolean;
+  signInWithGoogle: () => Promise<{ user: User; accessToken: string } | null>;
+  signOutGoogle: () => Promise<void>;
   createHold: (params: {
     items: Array<{ itemId: string; quantity: number }>;
     customerName: string;
@@ -92,6 +99,52 @@ export const MiloProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [isConciergeOpen, setIsConciergeOpen] = useState(false);
   const [isDrillModalOpen, setIsDrillModalOpen] = useState(false);
   const [posRushMode, setPosRushMode] = useState(false);
+  const [googleUser, setGoogleUser] = useState<User | null>(null);
+  const [googleToken, setGoogleToken] = useState<string | null>(null);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+
+  // Initialize Firebase Auth listener for Google Drive Workspace integration
+  useEffect(() => {
+    const unsubscribe = initAuth(
+      (user, token) => {
+        setGoogleUser(user);
+        setGoogleToken(token);
+      },
+      () => {
+        setGoogleUser(null);
+        setGoogleToken(null);
+      }
+    );
+    return () => unsubscribe();
+  }, []);
+
+  const signInWithGoogle = async () => {
+    setIsGoogleLoading(true);
+    try {
+      const result = await googleSignIn();
+      if (result) {
+        setGoogleUser(result.user);
+        setGoogleToken(result.accessToken);
+      }
+      return result;
+    } catch (err) {
+      console.error('Google Sign In failed:', err);
+      throw err;
+    } finally {
+      setIsGoogleLoading(false);
+    }
+  };
+
+  const signOutGoogle = async () => {
+    setIsGoogleLoading(true);
+    try {
+      await logoutGoogle();
+      setGoogleUser(null);
+      setGoogleToken(null);
+    } finally {
+      setIsGoogleLoading(false);
+    }
+  };
 
   // Sync RTL/LTR with document
   useEffect(() => {
@@ -368,6 +421,11 @@ export const MiloProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         lookupPassportByPhone,
         posRushMode,
         setPosRushMode,
+        googleUser,
+        googleToken,
+        isGoogleLoading,
+        signInWithGoogle,
+        signOutGoogle,
       }}
     >
       {children}
